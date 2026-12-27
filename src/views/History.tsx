@@ -52,7 +52,7 @@ function FlightDetail({ data, flight, onClose }: { data: AppData; flight: Flight
       <dt>Aeronau</dt><dd>{data.craftName(flight)}</dd>
       <dt>Lloc</dt><dd>{flight.place || '—'}</dd>
       <dt>Servei</dt><dd>{flight.mission || '—'}</dd>
-      <dt>Categoria</dt><dd>{flight.category || '—'}</dd>
+      {flight.category && <><dt>Categoria</dt><dd>{flight.category}</dd></>}
       <dt>Condicions</dt><dd>{flight.light === 'nit' ? 'Nocturn' : 'Diürn'} · {flight.takeoffs || 1} enlairament(s)</dd>
       <dt>Incidència</dt><dd>{flight.incident ? flight.incident_text : 'No'}</dd>
       <dt>Observacions</dt><dd>{flight.notes || '—'}</dd>

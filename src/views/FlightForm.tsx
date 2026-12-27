@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import type { AppData } from '../context';
-import { CATEGORIES, MISSIONS, type Flight } from '../flight-data';
+import { MISSIONS, type Flight } from '../flight-data';
 import { fmtDate, fmtHM, fmtHours, minutesBetween, parseClock, parseDuration, todayISO } from '../format';
 import { supabase } from '../lib/supabase';
 
 type Fields = {
   flight_date: string; start_time: string; end_time: string; duration: string; aircraft_id: string; new_aircraft?: string;
-  place: string; mission: string; category: string; light: 'dia' | 'nit'; crew_role: 'pilot' | 'observador';
+  place: string; mission: string; light: 'dia' | 'nit'; crew_role: 'pilot' | 'observador';
   takeoffs: string; incident: boolean; incident_text: string; notes: string;
 };
 const DRAFT_KEY = 'udron-esborrany-vol';
@@ -14,11 +14,11 @@ const NEW_CRAFT = '__nova__';
 
 const empty = (): Fields => ({
   flight_date: todayISO(), start_time: '', end_time: '', duration: '', aircraft_id: '', place: '', mission: '',
-  category: '', light: 'dia', crew_role: 'pilot', takeoffs: '1', incident: false, incident_text: '', notes: '',
+  light: 'dia', crew_role: 'pilot', takeoffs: '1', incident: false, incident_text: '', notes: '',
 });
 const fromFlight = (f: Flight): Fields => ({
   flight_date: f.flight_date, start_time: f.start_time ?? '', end_time: f.end_time ?? '', duration: fmtHM(f.duration_minutes),
-  aircraft_id: f.aircraft_id ?? '', place: f.place ?? '', mission: f.mission ?? '', category: f.category ?? '',
+  aircraft_id: f.aircraft_id ?? '', place: f.place ?? '', mission: f.mission ?? '',
   light: f.light, crew_role: f.crew_role, takeoffs: String(f.takeoffs || 1), incident: f.incident,
   incident_text: f.incident_text ?? '', notes: f.notes ?? '',
 });
@@ -100,7 +100,7 @@ export function FlightForm({ data, editing, onDone }: { data: AppData; editing: 
     const row = {
       flight_date: fields.flight_date, start_time: start, end_time: end,
       duration_minutes: minutes, aircraft_id: aircraftId || null, aircraft: craft?.model ?? (newModel || editing?.aircraft) ?? '',
-      place: fields.place.trim() || null, mission: fields.mission, category: fields.category || null, light: fields.light,
+      place: fields.place.trim() || null, mission: fields.mission, category: editing?.category ?? null, light: fields.light,
       crew_role: fields.crew_role, takeoffs: Math.min(99, Math.max(1, Math.round(Number(fields.takeoffs) || 1))),
       incident: fields.incident, incident_text: fields.incident ? fields.incident_text.trim() : null, notes: fields.notes.trim() || null,
     };
@@ -115,7 +115,7 @@ export function FlightForm({ data, editing, onDone }: { data: AppData; editing: 
         const { error: insertError } = await supabase.from('flights').insert({ ...row, pilot_id: data.user.id });
         if (insertError) throw insertError;
         setOk(`Vol desat: ${fmtHours(minutes)} amb ${row.aircraft}.`);
-        setFields({ ...empty(), flight_date: fields.flight_date, aircraft_id: aircraftId, mission: fields.mission, category: fields.category, place: fields.place });
+        setFields({ ...empty(), flight_date: fields.flight_date, aircraft_id: aircraftId, mission: fields.mission, place: fields.place });
         data.reload();
       }
     } catch (e) {
@@ -158,11 +158,6 @@ export function FlightForm({ data, editing, onDone }: { data: AppData; editing: 
             <option value="">Tria el servei</option>
             {MISSIONS.map(m => <option key={m}>{m}</option>)}
             {fields.mission && !MISSIONS.includes(fields.mission) && <option>{fields.mission}</option>}
-          </select>
-        </label>
-        <label htmlFor={id('categoria')}>Categoria d'operació
-          <select id={id('categoria')} value={fields.category} onChange={e => set('category', e.target.value)}>
-            <option value="">—</option>{CATEGORIES.map(c => <option key={c}>{c}</option>)}
           </select>
         </label>
         <label htmlFor={id('llum')}>Condicions

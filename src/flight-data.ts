@@ -53,7 +53,6 @@ export type FlightChange = {
 
 export const MISSIONS = ['Recerca de persones', 'Seguretat ciutadana', 'Assalts', 'Trànsit', 'Suport a incendis',
   'Reconeixement / inspecció', 'Esdeveniment', 'Formació', 'Prova tècnica'];
-export const CATEGORIES = ['Oberta A1', 'Oberta A2', 'Oberta A3', 'Específica (STS)', 'Específica (autorització)', "Exempta / d'estat"];
 export const AIRCRAFT_CLASSES = ['C0', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'Sense classe'];
 
 const flightFields = 'id,pilot_id,flight_date,start_time,end_time,duration_minutes,aircraft,aircraft_id,place,mission,category,light,crew_role,takeoffs,incident,incident_text,notes,created_at,updated_at,deleted_at,deleted_by,delete_reason';

@@ -6,7 +6,7 @@ Adreça: https://invall2-creator.github.io/INVALL/
 
 ## Què fa
 - **Accés:** cada pilot sol·licita el compte a la pantalla d'inici i confirma el correu. Després, l'administració l'autoritza a la pestanya *Equip*. També es pot recuperar la contrasenya.
-- **Registra un vol:** data, hores d'enlairament i aterratge (la durada es calcula sola), aeronau, lloc, tipus de servei, categoria d'operació, dia o nit, funció, enlairaments, incidències i observacions. Si es tanca la pàgina a mig omplir, el formulari es recupera.
+- **Registra un vol:** data, hores d'enlairament i aterratge (la durada es calcula sola), aeronau, lloc, tipus de servei, dia o nit, funció, enlairaments, incidències i observacions. Si es tanca la pàgina a mig omplir, el formulari es recupera.
 - **Tauler:** hores totals, d'aquest any, dels últims 90 dies i nocturnes, un gràfic mensual, hores per aeronau i per servei, i si el pilot està al dia de pràctica.
 - **Historial:** filtres per període, pilot, aeronau i servei, i un cercador. Els vols s'editen indicant un motiu, i el canvi queda al registre. Els vols eliminats no es perden: l'administració els pot recuperar. Exportació a Excel.
 - **Equip** (administració): sol·licituds pendents, hores de cada pilot, nomenar administradors i bloquejar l'accés.
